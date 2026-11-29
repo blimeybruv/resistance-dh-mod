@@ -221,7 +221,8 @@ def scenario(src):
         'event      = "db\\events\\res_cordon.txt"\n'
         'event      = "db\\events\\res_refugees.txt"\n'
         'event      = "db\\events\\res_processing.txt"\n'
-        'event      = "db\\events\\res_burrowers.txt"\n\n'
+        'event      = "db\\events\\res_burrowers.txt"\n'
+        'event      = "db\\events\\res_fall_of_europe.txt"\n\n'
         'event 	   = "db\\events\\DayofDecision.txt"', 1)
     s = s.replace('include = "scenarios\\1933\\soviet union.inc"',
         'include = "scenarios\\resistance_1933\\soviet union.inc"\n'
