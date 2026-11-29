@@ -14,7 +14,9 @@ P = dict(moscow=572, leningrad=553, kazan=672, kuybyshev=668, gorky=680, saratov
          yaroslavl=677, kiev=617, minsk=599, kharkov=636, sverdlovsk=1151, chelyabinsk=1132, perm=687,
          ufa=1131, irkutsk=1162, chita=1169, tashkent=1103, almaata=504, ashkhabad=1097, baku=713,
          tbilisi=709, warsaw=232, berlin=163, vienna=195, prague=207, budapest=284, bucharest=316,
-         paris=55, calais=49, dunkirk=51, brussels=116, amsterdam=122, rotterdam=125)
+         paris=55, calais=49, dunkirk=51, brussels=116, amsterdam=122, rotterdam=125,
+         harbin=1199, ulaanbaatar=1124, mukden=1214, urumqi=1281,
+         kabul=2171, kandahar=2169, herat=2172, mashhad=1092)
 
 # breakout stages: (event id, title, description, trigger provinces (any), countries to attack)
 STAGES = [
@@ -40,6 +42,14 @@ STAGES = [
     (9500756, "The Channel",
      "The Hive stands on the shores of the English Channel. Britain is the last bastion of free Europe.",
      ["paris", "calais", "dunkirk", "brussels", "amsterdam", "rotterdam"], ["ENG", "IRE", "POR", "SPA", "SPR"]),
+    # China and India had no stage, so the Hive never went to war with China, and never had a reason to turn on India
+    (9500757, "The Hive Turns on China",
+     "The Hive is on China's northern frontier. The road south lies open, and Japan's empire on the mainland "
+     "stands in the way.",
+     ["harbin", "ulaanbaatar", "mukden", "urumqi"], ["CHI", "CHC", "CGX", "CSX", "CXB", "CYN", "SIK", "JAP"]),
+    (9500758, "The Road to India",
+     "The Hive has reached Afghanistan and eastern Persia. Beyond the Khyber Pass lie the cities of British India.",
+     ["kabul", "kandahar", "herat", "mashhad"], ["ENG", "IND"]),
 ]
 STAGE_AI = {9500753: "switch/UA0_europe.ai", 9500755: "switch/UA0_west.ai", 9500756: "switch/UA0_channel.ai"}
 

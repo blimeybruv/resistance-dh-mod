@@ -69,6 +69,14 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v131
+
+From a British playthrough where Europe fell but China and India were never attacked, and Britain and Japan saw no invasion events:
+
+- **Sea Hunters (95170) and Burrowers (95180) now evolve on schedule** (June 1941 and March 1944), like the Hive's other key techs. They were left to the AI's own research, which never picked them, so the Burrower crossings (Japan, the Channel, Gibraltar, the Bering Strait) and the Hunter events (Scapa Flow, Channel convoys) could never fire.
+- **New stage, *The Hive Turns on China* (9500757):** when the Hive takes Harbin, Ulaanbaatar, Mukden or Urumqi, it goes to war with China, the Chinese Communists, the warlords and Japan. No stage targeted China before, so the Hive was never at war with it.
+- **New stage, *The Road to India* (9500758):** when the Hive takes Kabul, Kandahar, Herat or Mashhad, it goes to war with Britain and India.
+
 ## Changes in v130
 
 - **Angel Nexus corps picture:** switched to the wider crop (A), with the Angel in the middle and more of the squad in front.
