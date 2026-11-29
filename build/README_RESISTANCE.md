@@ -69,6 +69,10 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v132
+
+- **The build number is now in the game.** The scenario list shows *Resistance: The Fall of Europe (1933), build N*, and the mod folder has a `resistance_version.txt`. Before this the number was only on the zip, so there was no way to tell which build a game was started on.
+
 ## Changes in v131
 
 From a British playthrough where Europe fell but China and India were never attacked, and Britain and Japan saw no invasion events:

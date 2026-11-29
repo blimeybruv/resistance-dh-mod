@@ -626,7 +626,8 @@ def build(g):
     g.write("db/events/res_1933_outbreak.txt", events(g) + lock_events(g))
     g.write("db/events/res_harvest.txt", harvest_events(g))
     g.write("db/events/res_fall_of_europe.txt", fall_of_europe.events(g))
-    g.loc("RES_1933_SCENARIO", "Resistance: The Fall of Europe (1933)")
+    # the build number shows in the scenario list, so a save can be matched to the build it started on
+    g.loc("RES_1933_SCENARIO", f"Resistance: The Fall of Europe (1933), build {os.environ.get('RES_VERSION', 'dev')}")
     ai.build(g)
     import breakout
     sov = open(os.path.join(src, "soviet union.inc"), encoding="latin-1").read()
