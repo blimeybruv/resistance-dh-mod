@@ -290,6 +290,11 @@ def events(g, path_cmds):
     # ---------------------------------------------------------------- the United European Defence
     UED_INVITE = 9509700              # + index: each nation's invitation
     UED = ["FRA", "BEL", "HOL", "LUX", "POL", "CZE", "DEN", "NOR", "SWE", "SCH", "AUS", "GER", "ITA"]
+    # the frontier and the Balkans are asked a month later, once the founders have answered
+    UED_LATE_INVITE = 9509713
+    UED_LATE = ["FIN", "EST", "LAT", "LIT", "ROM", "HUN", "YUG", "BUL", "GRE", "TUR"]
+    HATAY = 1054                      # Antakya: the Sanjak of Alexandretta
+    HATAY_ID = 9509730                # +0 France's choice, +1/+3 hand-over (Syria or France), +2 Turkey's offer
     E += g.event(9500770, "The United European Defence",
         "Towns along the old Soviet border are emptying overnight. Whatever is coming out of Russia, no European "
         "nation can face it alone. London proposes a supranational alliance: the United European Defence.",
@@ -298,7 +303,11 @@ def events(g, path_cmds):
         [("Form the UED", 70, [f"trigger = {{ exists = {t} NOT = {{ war = {{ country = ENG country = {t} }} }} "
                                 f"NOT = {{ alliance = {{ country = ENG country = {t} }} }} }} "
                                 f"type = event which = {UED_INVITE + n} where = {t} when = {1 + n}"
-                                for n, t in enumerate(UED)] + ["type = setflag which = res_ued"]),
+                                for n, t in enumerate(UED)]
+                              + [f"trigger = {{ exists = {t} NOT = {{ war = {{ country = ENG country = {t} }} }} "
+                                 f"NOT = {{ alliance = {{ country = ENG country = {t} }} }} }} "
+                                 f"type = event which = {UED_LATE_INVITE + n} where = {t} when = {30 + 4 * n}"
+                                 for n, t in enumerate(UED_LATE)] + ["type = setflag which = res_ued"]),
          ("Britain will look after Britain", 30, ["type = setflag which = res_avalon"])],
         country="ENG", trigger=["flag = res_stage_9500753"], date=(1, "january", 1937), offset=14, deathdate=DEATH)
 
@@ -310,6 +319,47 @@ def events(g, path_cmds):
                                    "type = relation which = ENG value = 30"]),
              ("We will stand alone", 15, ["type = relation which = ENG value = -10"])],
             country=t, picture="res_ued", text_id=f"RES_UED_INVITE_{t}")
+
+    for n, t in enumerate(UED_LATE):
+        decline = ["type = relation which = ENG value = -10"]
+        if t == "TUR":
+            # a second chance: France can buy Turkey in with the Sanjak of Alexandretta
+            decline += ["type = setflag which = res_tur_declined_ued",
+                        f"trigger = {{ exists = FRA alliance = {{ country = ENG country = FRA }} "
+                        f"NOT = {{ control = {{ province = {HATAY} data = TUR }} }} }} "
+                        f"type = event which = {HATAY_ID} where = FRA when = 45"]
+        E += g.event(UED_LATE_INVITE + n, "The UED Looks East",
+            "The founding members of the United European Defence have answered. Now London asks the nations of the "
+            "Baltic, the Danube and the Balkans to join, before the Hive reaches them. Joining means leaving any other "
+            "alliance we belong to.",
+            [("Join the UED", 75, [f"trigger = {{ NOT = {{ war = {{ country = ENG country = {t} }} }} }} type = alliance which = ENG",
+                                   "type = relation which = ENG value = 30"]),
+             ("We will stand alone", 25, decline)],
+            country=t, picture="res_ued", text_id=f"RES_UED_LATE_{t}")
+    # Turkey's price
+    E += g.event(HATAY_ID, "The Price of Turkey",
+        "Turkey has turned down the United European Defence. Ankara has let it be known that it would think again if the "
+        "Sanjak of Alexandretta were Turkish. The British are asking France to pay that price.",
+        [("Offer Turkey the Sanjak", 60, [f"type = event which = {HATAY_ID + 2} where = TUR when = 3",
+                                          "type = relation which = TUR value = 20"]),
+         ("France will not trade away Syria", 40, ["type = relation which = ENG value = -10"])],
+        country="FRA", picture="res_ued")
+    E += g.event(HATAY_ID + 2, "Alexandretta for an Alliance",
+        "Paris offers us the Sanjak of Alexandretta if we join the United European Defence.",
+        [("Accept and join the UED", 85, [
+            f"trigger = {{ NOT = {{ war = {{ country = ENG country = TUR }} }} }} type = alliance which = ENG",
+            "trigger = { exists = U39 } type = inherit which = U39 value = 1",
+            f"trigger = {{ exists = U04 control = {{ province = {HATAY} data = U04 }} }} type = event which = {HATAY_ID + 1} where = U04 when = 1",
+            f"trigger = {{ control = {{ province = {HATAY} data = FRA }} }} type = event which = {HATAY_ID + 3} where = FRA when = 1",
+            "type = relation which = FRA value = 40", "type = relation which = ENG value = 30", "type = dissent value = -3"]),
+         ("Turkey stays out of it", 15, ["type = relation which = FRA value = -10"])],
+        country="TUR", picture="res_ued")
+    for k, tag in ((1, "U04"), (3, "FRA")):
+        E += g.event(HATAY_ID + k, "The Sanjak Goes to Turkey",
+            "Under the agreement that brought Turkey into the United European Defence, the Sanjak of Alexandretta is "
+            "handed over to Turkish rule.",
+            [("So be it", [f"trigger = {{ control = {{ province = {HATAY} data = {tag} }} }} type = secedeprovince which = TUR value = {HATAY}"])],
+            country=tag, picture="res_ued", text_id=f"RES_HATAY_{tag}")
 
     # ---------------------------------------------------------------- nations under attack
     for n, tag in enumerate(FRONT_NATIONS):

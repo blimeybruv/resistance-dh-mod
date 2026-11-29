@@ -69,6 +69,11 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v135
+
+- **The UED looks east.** A month after the United European Defence forms, Britain invites ten more nations: Finland, Estonia, Latvia, Lithuania, Romania, Hungary, Yugoslavia, Bulgaria, Greece and Turkey (*The UED Looks East*, 9509713–9509722, staggered four days apart). Each can join Britain's alliance or stand alone.
+- **Turkey's price.** If Turkey declines and France is in Britain's alliance, then 45 days later France is asked whether to buy Turkey in with the Sanjak of Alexandretta (*The Price of Turkey*, 9509730). If France agrees, Turkey gets *Alexandretta for an Alliance*. Accepting joins the UED, inherits the Hatay State if it exists, and has the French Mandate of Syria (or France itself) hand Antakya to Turkey. This plays out vanilla's Hatay power play as part of the war against the Hive. It's skipped if Antakya is already Turkish.
+
 ## Changes in v134
 
 **The invasion of Britain keeps coming, Ireland is a target, and the United States gets its own chain.**
