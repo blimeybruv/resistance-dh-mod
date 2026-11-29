@@ -415,7 +415,7 @@ EVENT_PICS = [
     (9500700, 9500700, "res_surge"),           (9500701, 9500701, "res_quarantine_line"),
     (9500702, 9500709, "res_fall_of_moscow"),  (9500740, 9500741, "res_surge"),
     (9500745, 9500749, "res_hive_heart"),      (9500750, 9500756, "res_surge"),
-    (9500760, 9500763, "res_armistice"),       (9500770, 9500770, "res_ued"),
+    (9500760, 9500763, "res_armistice"),       (9500770, 9500770, "res_ued"),       (9509700, 9509712, "res_ued"),
     (9500800, 9500832, "res_chimera_here"),    (9500850, 9500860, "res_surge"),
     (9500900, 9500919, "res_conversion"),      (9501000, 9501999, "res_conversion"),
     (9535010, 9535099, "res_silent_town"),     (9530000, 9535999, "res_exodus"),

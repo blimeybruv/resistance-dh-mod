@@ -274,14 +274,28 @@ def events(g, path_cmds):
             country=tag)
 
     # ---------------------------------------------------------------- the United European Defence
+    UED_INVITE = 9509700              # + index: each nation's invitation
     UED = ["FRA", "BEL", "HOL", "LUX", "POL", "CZE", "DEN", "NOR", "SWE", "SCH", "AUS", "GER", "ITA"]
     E += g.event(9500770, "The United European Defence",
         "Towns along the old Soviet border are emptying overnight. Whatever is coming out of Russia, no European "
         "nation can face it alone. London proposes a supranational alliance: the United European Defence.",
-        [("Form the UED", 70, [f"trigger = {{ exists = {t} NOT = {{ war = {{ country = ENG country = {t} }} }} }} type = alliance which = {t}"
-                                for t in UED] + ["type = setflag which = res_ued"]),
+        # each nation joins Britain's alliance itself (alliance which = ENG, as vanilla does). Britain running
+        # "alliance which = GER" would move Britain into Germany's alliance instead
+        [("Form the UED", 70, [f"trigger = {{ exists = {t} NOT = {{ war = {{ country = ENG country = {t} }} }} "
+                                f"NOT = {{ alliance = {{ country = ENG country = {t} }} }} }} "
+                                f"type = event which = {UED_INVITE + n} where = {t} when = {1 + n}"
+                                for n, t in enumerate(UED)] + ["type = setflag which = res_ued"]),
          ("Britain will look after Britain", 30, ["type = setflag which = res_avalon"])],
         country="ENG", trigger=["flag = res_stage_9500753"], date=(1, "january", 1937), offset=14, deathdate=DEATH)
+
+    for n, t in enumerate(UED):
+        E += g.event(UED_INVITE + n, "London Proposes the United European Defence",
+            "Britain asks every nation in Europe to join one alliance against the Hive, under a single command. "
+            "Joining means leaving any other alliance we belong to.",
+            [("Join the UED", 85, [f"trigger = {{ NOT = {{ war = {{ country = ENG country = {t} }} }} }} type = alliance which = ENG",
+                                   "type = relation which = ENG value = 30"]),
+             ("We will stand alone", 15, ["type = relation which = ENG value = -10"])],
+            country=t, picture="res_ued", text_id=f"RES_UED_INVITE_{t}")
 
     # ---------------------------------------------------------------- nations under attack
     for n, tag in enumerate(FRONT_NATIONS):

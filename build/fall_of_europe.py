@@ -105,6 +105,8 @@ def act1(g):
         [("The government sails for Algiers", sleep + [
             f"type = capital which = {ALGIERS}", "type = dissent value = 8", "type = manpowerpool value = 40",
             "type = domestic which = defense_lobby value = 1", "type = setflag which = res_fra_algiers",
+            # France joins Britain's alliance (never the other way round, which would move Britain)
+            "trigger = { exists = ENG NOT = { alliance = { country = ENG country = FRA } } NOT = { war = { country = ENG country = FRA } } } type = alliance which = ENG",
             f"type = event which = {ID0 + 1} where = ENG when = 1", f"type = event which = {ID0 + 3} where = FRA when = 5",
             f"trigger = {{ {ctl(ORAN, 'FRA')} }} type = event which = {ID0 + 4} where = FRA when = 10"])],
         country="FRA", trigger=["exists = FRA", ctl(PARIS), war("FRA"), ctl(ALGIERS, "FRA")],
@@ -112,8 +114,7 @@ def act1(g):
     E += g.event(ID0 + 1, "France Fights On",
         "The French government has reached Algiers. It has refused to treat with the Hive and asks only for "
         "ships, guns and time. Whatever happens on the Continent, Britain will not stand alone.",
-        [("We stand with France", ["type = relation which = FRA value = 50",
-            f"trigger = {{ exists = FRA NOT = {{ alliance = {{ country = ENG country = FRA }} }} }} type = alliance which = FRA"])],
+        [("We stand with France", ["type = relation which = FRA value = 50"])],
         country="ENG")
     E += g.event(ID0 + 3, "L'Appel d'Alger",
         "From Radio Alger, the Minister of War speaks to every Frenchman still in France, in the colonies and "

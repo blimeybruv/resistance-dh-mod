@@ -69,6 +69,11 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v127
+
+- **Fixed: forming the United European Defence moved Britain into the Axis.** `alliance which = X` makes the event's own country join X's alliance. The UED event had Britain run it for every European nation, so when it reached Germany, Britain left the Allies and joined the Axis. Now Britain sends each nation an invitation (*London Proposes the United European Defence*, events 9509700–9509712), and each nation that accepts joins Britain's alliance itself, the way vanilla does it. A nation that joins leaves any alliance it was in, so Germany and Italy accepting would take them out of the Axis.
+- **The same mistake in Act 1:** *France Fights On* had Britain run `alliance which = FRA`. France now joins Britain's alliance from *Paris Is Silent* instead, if it isn't already in it.
+
 ## Changes in v126
 
 **The Fall of Europe arc** (new `fall_of_europe.py`, `db/events/res_fall_of_europe.txt`, ids 9590000+, 102 events).
