@@ -69,6 +69,11 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v136
+
+- **New stage, *The Road South* (9500759):** when the Hive takes Kunming, Nanning, Guilin, Guangzhou, Chongqing, Chengdu or Lhasa, it goes to war with the British Raj, the Indochinese Union and its neighbours: Britain, France, Burma, Thailand, Tibet, Nepal and Bhutan, plus the other Indian and Indochinese tags if they exist. In a playthrough, China fell but the Raj and Indochina were never attacked.
+- ***The Road to India*** now targets the British Raj (`U02`, DH Full's tag for it). It only had `IND`, which doesn't exist in 1933.
+
 ## Changes in v135
 
 - **The UED looks east.** A month after the United European Defence forms, Britain invites ten more nations: Finland, Estonia, Latvia, Lithuania, Romania, Hungary, Yugoslavia, Bulgaria, Greece and Turkey (*The UED Looks East*, 9509713–9509722, staggered four days apart). Each can join Britain's alliance or stand alone.
