@@ -59,6 +59,8 @@ the **Assumed** table is listed in the release notes as "check in game", and mov
 | A dormant UA0 Hybrid division with a Spire Launcher brigade (artillery model 14) wakes correctly | Spire batteries (v126) | As UA0, take Dover; check the Spire Battery of Dover |
 | A save keeps the list of event files from the game's start: event files added by later builds never load into it, but changed contents of listed files do. Dormant units from `.inc` files also exist only if they were there at the start | your British save (started before v126): no `res_fall_of_europe.txt` in its list, none of its events fired | - |
 | `alliance which = X` makes the event country join X's alliance, leaving its own (confirmed in game, v126: the UED event moved Britain into the Axis) | UED invitations, Paris Is Silent | - |
+| `add_corps` for a non-Hive country (USA) in an allied province (British-held York) creates the corps there | Operation Deliverance (v134) | Fire 9590612 as USA with Sheffield British-held |
+| `activate` opens a Chimeran captured-tech research for a human nation early (USA: 95210, 95220) | The Big Scrape, The Sentinels (v134) | Fire 9590600 as USA, check the research list |
 | `add_corps` can create a unit in a province an enemy controls | Burrowers | Watch the first wave surface at the far shore |
 | `enable_task` works as a tech effect outside the air doctrines | Sea Hunters | As UA0 with Sea Hunters, a Hunter Dropship should offer Naval Strike |
 | `garrison = { country = X province = P type = land size = N }` is true with at least N divisions (it can't see brigades) | DH dev diary 11; forum | Ural Line: move a division out of a line province and watch the decision grey out |

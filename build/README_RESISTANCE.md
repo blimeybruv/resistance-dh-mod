@@ -69,6 +69,24 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v134
+
+**The invasion of Britain keeps coming, Ireland is a target, and the United States gets its own chain.**
+
+- **Invasion waves** (Hive, 9590700–9590709). Starting 60 days after the first Dropship drop, the Hive sends a new wave every 60 days, up to ten, as long as it holds any Channel or North Sea coast and is still at war with Britain.
+  - Each wave drops at **two zones** that rotate round the country (Dover and Norwich, then Exeter and Hull, Oxford and Bristol, and so on), not only where the British army stands.
+  - Waves grow from 2 to 6 divisions per zone and cost the Hive 15 manpower per division. A zone the Hive already holds gets reinforced.
+  - Britain gets *The Invasion Goes On* each time: more dissent, and supplies or manpower spent.
+- **Ireland.** From the third wave on, every wave also drops on Ireland, at Dublin, Cork, Galway, Waterford, Belfast and Letterkenny in turn, provided Ireland is at war with the Hive (the Channel stage declares it). Ireland gets *Dropships over X*: raise its own men, or ask London for help.
+- **The United States** (9590600–9590624), following the games' lore:
+  - **1934, *The Big Scrape*:** miners in Nevada uncover a Chimeran structure. Found SRPA (the Recovered Chimeran Weapons research opens) or seal the mine.
+  - **1936, *Roosevelt's Quiet Rearmament*** and, once the UED exists, ***Washington Courts the UED*** (aid to Britain: *American Aid Arrives*, money and supplies).
+  - **November 1940, *The Election of Noah Grace*:** America First, which cuts interventionism and relations with Britain, or Roosevelt holds on. Flavour only: the head of state doesn't change.
+  - **1944, *The Sentinels*:** SRPA's super-soldiers, a Sentinel regiment, and the Reverse-Engineered Rifles research.
+  - **Operation Morning Star.** Once the Hive has a foothold in England, Britain offers a captured Angel in exchange for troops (*An Angel for a Division*). If America accepts it goes to war with the Hive, and 20 days later *Operation Deliverance* lands three divisions at York (the Sheffield province, or the nearest British-held province in Yorkshire).
+  - **The Hive turns on America:** 120 days after London falls, *Across the Atlantic* declares war on Canada, the USA and Iceland. Then come *Seal the Northern Border* (close it, or let the Canadians in), *Spires over America* (the Liberty Defense Perimeter: forts and AA at Kansas City, Denver and Omaha) and, under Grace, *The President's Secret Talks* followed by *President Grace Is Dead*.
+- Morning Star events use the existing `res_morning_star` picture, and the US Spire event uses `res_spire_strike`.
+
 ## Changes in v133
 
 - **The Fall of Europe now reaches games already in progress.** Your British save showed why none of its events fired: a DH save keeps the list of event files the game started with, and that game began before v126, when `res_fall_of_europe.txt` didn't exist. The arc's events now live in `res_breakout.txt`, which every save already loads. The new China and India stages from v131 are in that file too.

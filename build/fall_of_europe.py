@@ -15,6 +15,8 @@ Event ids (9590000+):
   9590200+i           Spire strike on a British-held province next to a foothold
   9590300+i           the barrage goes on (30 days later, if the town still stands)
   9590500-509  Act 4  London falls, the Crown to Ottawa
+  9590600-624  Act 6  the United States: SRPA, Grace, the Sentinels, Operation Morning Star, the Hive in America
+  9590700-759  Act 5  repeated invasion waves (Hive), their British and Irish notices
 """
 C = "UA0"
 DEATH = (29, "december", 1963)
@@ -345,10 +347,204 @@ def act4(g):
         date=(1, "january", 1937), offset=10, deathdate=DEATH, picture="res_london_tower")
     return E
 
+# ------------------------------------------------------------------------------------------------ Act 5
+# The invasion keeps coming. The first Dropship drops (Act 3) weren't enough to break Britain, so after them the Hive
+# sends a new wave every WAVE_EVERY days, larger each time, at two drop zones that rotate round the country (not
+# always where the British army stands), and from the third wave on at Ireland as well.
+WAVE_ID, WAVE_WARN, WAVE_IRE = ID0 + 700, ID0 + 720, ID0 + 740
+WAVES, WAVE_EVERY = 10, 60
+ZONES = [26, 25, 20, 15, 28, 19, 13, 22, 16, 23, 24, 17, 14, 21]
+IRISH_ZONES = [34, 31, 32, 30, 36, 33]
+LAUNCH = [49, 51, 50, 45, 43, 122, 125, 37]          # any Hive-held Channel or North Sea coast will do
+
+def wave_zones(k):
+    return [ZONES[(2 * k) % len(ZONES)], ZONES[(2 * k + 1) % len(ZONES)]]
+
+def wave_size(k):
+    return min(2 + k // 2, 6)
+
+def drop(zone, label, size, owner_ok, extra=""):
+    """Commands landing a brood of `size` Hybrid divisions at `zone` if it's held by one of owner_ok (or the Hive),
+    and the conditions in `extra` hold. One trigger block per command: DH reads only one."""
+    gate = extra + " " + any_of(*[ctl(zone, t) for t in owner_ok], ctl(zone))
+    nm = name(zone)
+    cmds = [f"trigger = {{ {gate} }} type = manpowerpool value = -{15 * size}",
+            f'trigger = {{ {gate} }} type = add_corps which = "{nm} {label}" value = land where = {zone}']
+    for i in range(size):
+        cmds += [f'trigger = {{ {gate} {tc} }} type = add_division which = "{ROMAN[i]} {nm} {label}" value = infantry when = {m}'
+                 for tc, m in BEST]
+    return cmds
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+
+def act5(g):
+    E = []
+    launch = any_of(*[ctl(p) for p in LAUNCH])
+    for k in range(WAVES):
+        zones, size = wave_zones(k), wave_size(k)
+        label = f"Wave {k + 1} Brood"
+        cmds = [c for z in zones for c in drop(z, label, size, ["ENG"], launch)]
+        irish = k >= 2
+        if irish:
+            iz = IRISH_ZONES[(k - 2) % len(IRISH_ZONES)]
+            cmds += drop(iz, label, max(2, size - 1), ["IRE", "ENG"], f"{launch} {war('IRE')}")
+            cmds.append(f"trigger = {{ {launch} {war('IRE')} {any_of(ctl(iz, 'IRE'), ctl(iz, 'ENG'))} }} "
+                        f"type = event which = {WAVE_IRE + k} where = IRE when = 0")
+        cmds.append(f"trigger = {{ {launch} }} type = event which = {WAVE_WARN + k} where = ENG when = 0")
+        if k + 1 < WAVES:
+            cmds.append(f"trigger = {{ exists = ENG {war('ENG')} }} type = event which = {WAVE_ID + k + 1} where = {C} when = {WAVE_EVERY}")
+        where = " and ".join(name(z) for z in zones)
+        E += g.event(WAVE_ID + k, f"Invasion Wave {k + 1}",
+            f"The Dropships are crossing again, more of them than last time. The broods are coming down at {where}."
+            + (" A flight has turned west, towards Ireland." if irish else ""),
+            [("Launch the wave", cmds)], country=C,
+            trigger=[f"exists = {C}", "exists = ENG", war("ENG"), f"technology = {DROPSHIPS}", "flag = res_stage_9500756",
+                     launch, any_of(*[f"event = {{ id = {ID0 + 20 + 4 * d} days = {WAVE_EVERY} }}" for d in range(len(DROPS))])]
+                     if k == 0 else None,
+            date=(1, "january", 1938) if k == 0 else None, offset=10 if k == 0 else None,
+            deathdate=DEATH if k == 0 else None, picture="res_channel", text_id=f"RES_WAVE_{k}")
+        E += g.event(WAVE_WARN + k, f"The Invasion Goes On: Wave {k + 1}",
+            f"Another wave of Dropships has come down, at {where}. Each one is bigger than the last. The country cannot "
+            "take this for ever.",
+            [("Send in the reserves", 70, ["type = dissent value = 2", "type = supplies value = -300"]),
+             ("Call up every man left", 30, ["type = dissent value = 3", "type = manpowerpool value = 30"])],
+            country="ENG", picture="res_channel", text_id=f"RES_WAVE_WARN_{k}")
+        if irish:
+            nm = name(IRISH_ZONES[(k - 2) % len(IRISH_ZONES)])
+            E += g.event(WAVE_IRE + k, f"Dropships over {nm}",
+                f"Dropships have come down near {nm}. Ireland's neutrality meant nothing to the Hive. The Local Defence "
+                "Force is turning out with whatever it has.",
+                [("Every Irishman to the colours", 60, ["type = manpowerpool value = 20", "type = dissent value = 2"]),
+                 ("Ask London for help", 40, ["type = relation which = ENG value = 40", "type = dissent value = 1"])],
+                country="IRE", picture="res_channel", text_id=f"RES_WAVE_IRE_{k}")
+    return E
+
+# ------------------------------------------------------------------------------------------------ Act 6
+# The United States, after the Resistance games: SRPA after the Big Scrape find, Roosevelt's quiet rearmament and
+# courting of the UED, Noah Grace's isolationism, the Sentinels, Operation Morning Star (an Angel for a division,
+# the landing at York), then the Hive turning on North America, the Liberty Defense Perimeter and Grace's bargain.
+US = ID0 + 600
+YORK = [18, 15, 13, 16, 28]                    # York lies in the Sheffield province, then fallbacks
+US_HOMELAND = [1789, 1793, 1795, 1809, 1832, 2140, 2141, 2142, 2145]
+CANADA = [2108, 2119, 2132]
+HEARTLAND = [1914, 1908, 1860]                 # Kansas City, Denver, Omaha
+US_MODEL = 10                                  # Advanced Infantry Division (1939)
+
+def act6(g):
+    E = []
+    usa_ok = ["exists = USA", f"NOT = {{ {war('USA')} }}"]
+    E += g.event(US + 0, "The Big Scrape",
+        "Copper miners in Nevada have broken into something that is not rock: a ribbed black structure, warm to the touch, "
+        "running down into the mountain further than their lamps can reach. The Army has sealed the Big Scrape mine.",
+        [("Found a Special Research Projects Administration", 80, ["type = setflag which = res_srpa", "type = money value = -100",
+                                                                    "type = activate which = 95210"]),
+         ("Seal the mine and say nothing", 20, ["type = setflag which = res_big_scrape_sealed"])],
+        country="USA", trigger=["exists = USA"], date=(1, "june", 1934), offset=60, deathdate=DEATH)
+    E += g.event(US + 1, "Roosevelt's Quiet Rearmament",
+        "Reports from Russia match what SRPA has found in Nevada. The President cannot tell the country, but he can "
+        "build up the Army and Navy without saying why.",
+        [("Rearm, quietly", 70, ["type = money value = -200", "type = manpowerpool value = 60",
+                                 "type = domestic which = defense_lobby value = 1", "type = domestic which = interventionism value = 1"]),
+         ("Congress will never pay for it", 30, ["type = dissent value = -1"])],
+        country="USA", trigger=usa_ok + ["flag = res_outbreak"], date=(1, "january", 1936), offset=30, deathdate=DEATH)
+    E += g.event(US + 2, "Washington Courts the UED",
+        "London has formed the United European Defence. The President wants America close to it, though not in it.",
+        [("Send aid to the UED", 60, ["type = relation which = ENG value = 40", "type = money value = -150",
+                                      "trigger = { exists = ENG } type = event which = 9590603 where = ENG when = 10"]),
+         ("Watch from across the ocean", 40, ["type = relation which = ENG value = 10"])],
+        country="USA", trigger=usa_ok + ["flag = res_ued"], date=(1, "january", 1936), offset=14, deathdate=DEATH)
+    E += g.event(US + 3, "American Aid Arrives",
+        "Convoys from America are unloading in Liverpool and Glasgow: rifles, trucks and dollars, sent without much publicity.",
+        [("Most welcome", ["type = money value = 150", "type = supplies value = 2000", "type = relation which = USA value = 30"])],
+        country="ENG")
+    E += g.event(US + 4, "The Election of Noah Grace",
+        "Senator Noah Grace has won the presidency on a promise to keep America out of other nations' wars. He calls "
+        "Roosevelt a warmonger. The build-up at home will go on, but only to defend America itself.",
+        [("America first", 80, ["type = domestic which = interventionism value = -3", "type = domestic which = defense_lobby value = 1",
+                                "type = relation which = ENG value = -30", "type = setflag which = res_grace"]),
+         ("Roosevelt holds on", 20, ["type = domestic which = interventionism value = 1", "type = setflag which = res_fdr_holds"])],
+        country="USA", trigger=usa_ok, date=(6, "november", 1940), offset=1, deathdate=(1, "january", 1942))
+    E += g.event(US + 5, "The Sentinels",
+        "SRPA has volunteers walking out of Station Igloo who are faster and stronger than any soldier alive. Their blood "
+        "carries a tamed strain of the Chimeran virus. The Army calls them Sentinels.",
+        [("Raise the first Sentinel regiment", ["type = money value = -100",
+                                                 'type = add_division which = "1st Sentinel Regiment" value = infantry when = 12',
+                                                 "type = activate which = 95220"])],
+        country="USA", trigger=["exists = USA", "flag = res_srpa"], date=(1, "march", 1944), offset=60, deathdate=DEATH)
+    # Operation Morning Star
+    E += g.event(US + 10, "An Angel for a Division",
+        "The Hive is in England and the Army cannot hold it alone. Captain Rachel Parker proposes a trade to Washington: "
+        "a living Angel, captured at great cost, in return for American troops.",
+        [("Offer the Americans the Angel", 80, ["type = event which = 9590611 where = USA when = 3"]),
+         ("Britain will fight alone", 20, ["type = dissent value = -1"])],
+        country="ENG", trigger=["exists = ENG", "exists = USA", "flag = res_uk_foothold", f"NOT = {{ {war('USA')} }}"],
+        date=(1, "january", 1937), offset=10, deathdate=DEATH, picture="res_morning_star")
+    seat = []
+    for n, p in enumerate(YORK):
+        before = " ".join(f"NOT = {{ {ctl(q, 'ENG')} }}" for q in YORK[:n])
+        gate = f"{ctl(p, 'ENG')} {before}"
+        seat += [f'trigger = {{ {gate} }} type = add_corps which = "Morning Star Expeditionary Force" value = land where = {p}']
+        seat += [f'trigger = {{ {gate} }} type = add_division which = "{d}" value = infantry when = {US_MODEL}'
+                 for d in ("1st Airborne Division (Morning Star)", "2nd Infantry Division (Morning Star)",
+                           "3rd Infantry Division (Morning Star)")]
+    E += g.event(US + 11, "Operation Morning Star",
+        "London offers us a living Angel for study in return for American soldiers. The President must decide whether "
+        "America goes to war.",
+        [("Send a division to York", 70, [f"trigger = {{ NOT = {{ {war('USA')} }} }} type = war which = {C}",
+                                          "type = relation which = ENG value = 50", "type = setflag which = res_morning_star",
+                                          "type = event which = 9590612 where = USA when = 20"]),
+         ("Not one American soldier", 30, ["type = relation which = ENG value = -20"])],
+        country="USA", picture="res_morning_star")
+    E += g.event(US + 12, "Operation Deliverance",
+        "The transports are going in over Yorkshire. The landing zone at York was chosen because the Hive was thin "
+        "there. The pilots are reporting heavy fire.",
+        [("Land the division", seat + ["trigger = { exists = ENG } type = event which = 9590613 where = ENG when = 0"])],
+        country="USA", picture="res_morning_star")
+    E += g.event(US + 13, "The Americans Land at York",
+        "American troops are on the ground in Yorkshire. Their transports took heavy losses coming in, but they hold the "
+        "landing zone and more are on the way.",
+        [("At last", ["type = dissent value = -3", "type = relation which = USA value = 30"])],
+        country="ENG", picture="res_morning_star")
+    # the Hive turns on North America
+    E += g.event(US + 20, "Across the Atlantic",
+        "London is ours. Across the ocean lie Canada and the United States, untouched and full of people.",
+        [("The Atlantic is next", [f"trigger = {{ exists = {t} NOT = {{ {war(t)} }} }} type = war which = {t}"
+                                   for t in ("CAN", "USA", "ICL")] + ["type = setflag which = res_atlantic"])],
+        country=C, trigger=[f"exists = {C}", ctl(LONDON), f"event = {{ id = {ID0 + 500} days = 120 }}"],
+        date=(1, "january", 1937), offset=10, deathdate=DEATH)
+    E += g.event(US + 21, "Seal the Northern Border",
+        "The Hive is in Canada. Tens of thousands of Canadians are walking south towards the border.",
+        [("Close the border", 60, ["type = dissent value = -1", "type = relation which = CAN value = -30"]),
+         ("Let them in", 40, ["type = manpowerpool value = 80", "type = dissent value = 2", "type = relation which = CAN value = 30"])],
+        country="USA", trigger=["exists = USA", war("USA"), any_of(*[ctl(p) for p in CANADA])],
+        date=(1, "january", 1937), offset=5, deathdate=DEATH)
+    E += g.event(US + 22, "Spires over America",
+        "Spires are falling on American soil. The cities they hit are being sealed off by the Army before the infection "
+        "spreads. In the heartland, engineers are surveying a fortified zone where the country can hold out.",
+        [("Build the Liberty Defense Perimeter", ["type = dissent value = 5", "type = money value = -200"] +
+            [f"trigger = {{ {ctl(p, 'USA')} }} type = construct which = land_fort where = {p} value = 3" for p in HEARTLAND] +
+            [f"trigger = {{ {ctl(p, 'USA')} }} type = construct which = anti_air where = {p} value = 2" for p in HEARTLAND])],
+        country="USA", trigger=["exists = USA", war("USA"), any_of(*[ctl(p) for p in US_HOMELAND])],
+        date=(1, "january", 1937), offset=5, deathdate=DEATH, picture="res_spire_strike")
+    E += g.event(US + 23, "The President's Secret Talks",
+        "Rumours in Washington say the President no longer believes the war can be won, and that someone from his "
+        "staff has been meeting an envoy of the Hive.",
+        [("Deny everything", ["type = dissent value = 3"])],
+        country="USA", trigger=["exists = USA", war("USA"), "flag = res_grace", f"event = {{ id = {US + 22} days = 60 }}"],
+        date=(1, "january", 1937), offset=10, deathdate=DEATH)
+    E += g.event(US + 24, "President Grace Is Dead",
+        "The White House announces that President Grace has died of a sudden illness. The Vice President has been sworn in "
+        "and promises to fight on. Few believe the illness story.",
+        [("Fight on", ["type = dissent value = -4", "type = domestic which = interventionism value = 2",
+                       "type = manpowerpool value = 100"])],
+        country="USA", trigger=["exists = USA", war("USA"), f"event = {{ id = {US + 23} days = 30 }}"],
+        date=(1, "january", 1937), offset=5, deathdate=DEATH)
+    return E
+
 def events(g):
     E = ["#########################################################################",
          "#  RESISTANCE MOD - The Fall of Europe: France, the Channel and Britain (9590000+)",
          "#########################################################################", ""]
-    E += act1(g) + act2(g) + act3(g) + act4(g)
+    E += act1(g) + act2(g) + act3(g) + act4(g) + act5(g) + act6(g)
     assert max(ID0 + 300 + len(UK), ID0 + 510) < 9600000
     return E
