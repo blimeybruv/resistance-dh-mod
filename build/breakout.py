@@ -17,7 +17,7 @@ P = dict(moscow=572, leningrad=553, kazan=672, kuybyshev=668, gorky=680, saratov
          paris=55, calais=49, dunkirk=51, brussels=116, amsterdam=122, rotterdam=125,
          harbin=1199, ulaanbaatar=1124, mukden=1214, urumqi=1281,
          kabul=2171, kandahar=2169, herat=2172, mashhad=1092,
-         kunming=1390, nanning=1379, guilin=1378, guangzhou=1369, chongqing=1299, chengdu=1297, lhasa=1289)
+         kunming=1390, nanning=1379, guilin=1378, guangzhou=1369, chongqing=1299, chengdu=1297)
 
 # breakout stages: (event id, title, description, trigger provinces (any), countries to attack)
 STAGES = [
@@ -45,9 +45,9 @@ STAGES = [
      ["paris", "calais", "dunkirk", "brussels", "amsterdam", "rotterdam"], ["ENG", "IRE", "POR", "SPA", "SPR"]),
     # China and India had no stage, so the Hive never went to war with China, and never had a reason to turn on India
     (9500757, "The Hive Turns on China",
-     "The Hive is on China's northern frontier. The road south lies open, and Japan's empire on the mainland "
-     "stands in the way.",
-     ["harbin", "ulaanbaatar", "mukden", "urumqi"], ["CHI", "CHC", "CGX", "CSX", "CXB", "CYN", "SIK", "JAP"]),
+     "The Hive is on China's northern frontier. The road south lies open, past Tibet's mountains, and Japan's "
+     "empire on the mainland stands in the way.",
+     ["harbin", "ulaanbaatar", "mukden", "urumqi"], ["CHI", "CHC", "CGX", "CSX", "CXB", "CYN", "SIK", "TIB", "JAP"]),
     (9500758, "The Road to India",
      "The Hive has reached Afghanistan and eastern Persia. Beyond the Khyber Pass lie the cities of British India.",
      ["kabul", "kandahar", "herat", "mashhad"], ["ENG", "U02", "IND"]),
@@ -55,7 +55,7 @@ STAGES = [
     (9500759, "The Road South",
      "The Hive has reached southern China. Beyond the mountains lie Burma, India and Indochina, and the colonial "
      "garrisons there are thin.",
-     ["kunming", "nanning", "guilin", "guangzhou", "chongqing", "chengdu", "lhasa"],
+     ["kunming", "nanning", "guilin", "guangzhou", "chongqing", "chengdu"],
      ["ENG", "U02", "IND", "U03", "IDC", "UIC", "FRA", "BUR", "SIA", "TIB", "NEP", "BHU"]),
 ]
 STAGE_AI = {9500753: "switch/UA0_europe.ai", 9500755: "switch/UA0_west.ai", 9500756: "switch/UA0_channel.ai"}
