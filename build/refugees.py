@@ -43,6 +43,7 @@ URALS = "event = 9500700"
 DON_OR_MOSCOW = "OR = { " + " ".join(ctl(p) for p in DON + [572]) + " flag = res_stavka }"
 
 # (key, corridor, title, condition, transit tags, receiver tags, manpower per admission, text)
+# The text must be true whichever of the condition's provinces falls first (any_ctl fires on one of them).
 STAGES = [
     ("W1", "west", "Flight from the Urals", URALS, "POL LAT EST LIT FIN ROM", "ENG USA CAN SWE", 4,
      "The first trains from beyond the Urals have reached our border: engineers, doctors and party families "
@@ -60,16 +61,17 @@ STAGES = [
      "Central Europe is falling. The columns now stretch from the Rhine to the Channel ports and south over "
      "the Alps and the Pyrenees towards Africa."),
     ("W5", "west", "The Last Ports", any_ctl(55, 122, 116), "SPR SPA POR TUR", "ENG USA CAN EGY SAF MAD", 10,
-     "Paris and the Low Countries are gone. What is left of Europe's refugees is crowded into Lisbon, Cadiz, "
-     "Gibraltar and Istanbul, waiting for ships that come less often each week."),
+     "The Chimera have broken into Western Europe, and few believe the line will hold for long. What is left "
+     "of Europe's refugees is crowding into Lisbon, Cadiz, Gibraltar and Istanbul, waiting for ships that come "
+     "less often each week."),
     ("E1", "east", "Down the Amur", ctl(1162), "UA2 MAN MON CHI", "JAP USA", 4,
      "Irkutsk has fallen. Russians, Buryats and Chinese traders are fleeing down the Amur and across the "
      "Mongolian steppe towards Harbin and the sea."),
     ("E2", "east", "The Harbin Trains", any_ctl(1199, 1191, 1124), "MAN CHI CHC MON", "JAP USA AST", 6,
-     "The Chimera are in Manchuria. Every train south from Harbin is packed to the roofs, and the "
+     "The Chimera have reached the Far East. Every train south from Harbin is packed to the roofs, and the "
      "quaysides at Dairen and Port Arthur are a city of tents."),
     ("E3", "east", "The Treaty Ports", any_ctl(1247, 1214, 1219), "CHI CHC", "JAP USA AST ENG", 8,
-     "Peking and Mukden are lost. Millions are moving south through China, and the treaty ports are "
+     "The Chimera are pushing into northern China. Millions are moving south, and the treaty ports are "
      "chartering anything that floats."),
 ]
 
