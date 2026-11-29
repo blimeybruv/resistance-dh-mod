@@ -429,6 +429,15 @@ US_HOMELAND = [1789, 1793, 1795, 1809, 1832, 2140, 2141, 2142, 2145]
 CANADA = [2108, 2119, 2132]
 HEARTLAND = [1914, 1908, 1860]                 # Kansas City, Denver, Omaha
 US_MODEL = 10                                  # Advanced Infantry Division (1939)
+# the games' presidents, in a second minister file for the USA (split files work: ministers_SOV_res.csv)
+GRACE, MCCULLEN = 1500371, 1500372
+
+def us_ministers_csv():
+    import people
+    return ["USA;Ruling Cabinet - Start;Name;Start Year;End Year;Retirement Year;Ideology;Personality;Loyalty;Picturename;X",
+            ";Replacements;;;;;;;;;X",
+            f"{GRACE};Head of State;Noah Grace;1936;1964;1999;SC;Pig-Headed Isolationist;High;{people.pic(f'M{GRACE}', 'unknownminister')};X",
+            f"{MCCULLEN};Head of State;Harvey McCullen;1936;1964;1999;SC;Benevolent Gentleman;Very High;{people.pic(f'M{MCCULLEN}', 'unknownminister')};X"]
 
 def act6(g):
     E = []
@@ -461,7 +470,8 @@ def act6(g):
         "Senator Noah Grace has won the presidency on a promise to keep America out of other nations' wars. He calls "
         "Roosevelt a warmonger. The build-up at home will go on, but only to defend America itself.",
         [("America first", 80, ["type = domestic which = interventionism value = -3", "type = domestic which = defense_lobby value = 1",
-                                "type = relation which = ENG value = -30", "type = setflag which = res_grace"]),
+                                "type = relation which = ENG value = -30", "type = setflag which = res_grace",
+                                f"type = headofstate which = {GRACE}"]),
          ("Roosevelt holds on", 20, ["type = domestic which = interventionism value = 1", "type = setflag which = res_fdr_holds"])],
         country="USA", trigger=usa_ok, date=(6, "november", 1940), offset=1, deathdate=(1, "january", 1942))
     E += g.event(US + 5, "The Sentinels",
@@ -533,10 +543,10 @@ def act6(g):
         country="USA", trigger=["exists = USA", war("USA"), "flag = res_grace", f"event = {{ id = {US + 22} days = 60 }}"],
         date=(1, "january", 1937), offset=10, deathdate=DEATH)
     E += g.event(US + 24, "President Grace Is Dead",
-        "The White House announces that President Grace has died of a sudden illness. The Vice President has been sworn in "
+        "The White House announces that President Grace has died of a sudden illness. Vice President Harvey McCullen has been sworn in "
         "and promises to fight on. Few believe the illness story.",
         [("Fight on", ["type = dissent value = -4", "type = domestic which = interventionism value = 2",
-                       "type = manpowerpool value = 100"])],
+                       "type = manpowerpool value = 100", f"type = headofstate which = {MCCULLEN}"])],
         country="USA", trigger=["exists = USA", war("USA"), f"event = {{ id = {US + 23} days = 30 }}"],
         date=(1, "january", 1937), offset=5, deathdate=DEATH)
     return E

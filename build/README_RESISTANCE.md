@@ -69,6 +69,10 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v138
+
+- **The US presidents change for real.** *The Election of Noah Grace* now makes Noah Grace head of state (a Pig-Headed Isolationist, Social Conservative), and *President Grace Is Dead* swears in Harvey McCullen (Benevolent Gentleman). They're in a second US minister file, `ministers_USA_res.csv` (ids 1500371–1500372), the same way the Kremlin junta uses `ministers_SOV_res.csv`. Both use the placeholder portrait until pictures exist (`M1500371.bmp`, `M1500372.bmp`). DH Full's own US election events may still replace Grace in a later election.
+
 ## Changes in v137
 
 - **Tibet is now a target of *The Hive Turns on China*** (Harbin, Ulaanbaatar, Mukden or Urumqi), so the Hive goes to war with it as soon as it reaches Xinjiang or Mongolia. In v136 Tibet was only targeted by *The Road South*, which needed southern China, or Lhasa itself, and the Hive could never take Lhasa without already being at war with Tibet. Lhasa is no longer a trigger for *The Road South*.

@@ -594,6 +594,8 @@ def write_text():
     for kind in people.HIVE_NAMES:
         write(f"db/{kind}.csv", people.names_csv(os.path.join(SRC, f"{kind}.csv"), kind, CHIMERA))
     write("db/ministers/ministers_UA0.csv", people.ministers_csv())
+    import fall_of_europe
+    write("db/ministers/ministers_USA_res.csv", fall_of_europe.us_ministers_csv())
     write("db/leaders/chimera.csv", people.leaders_csv())
     import cordon
     write("db/leaders/cordon.csv", cordon.leaders_csv())
@@ -610,7 +612,7 @@ def write_text():
         extra.append(fn)
     write("db/teams.txt", teams[:-1] + extra + teams[-1:] if teams[-1].startswith("#") else teams + extra)
     write("db/ministers.txt", people.append_list(os.path.join(SRC, "ministers.txt"), "ministers_UA0.csv")
-          + ["ministers_UA1.csv", "ministers_UA2.csv", "ministers_SOV_res.csv"])
+          + ["ministers_UA1.csv", "ministers_UA2.csv", "ministers_SOV_res.csv", "ministers_USA_res.csv"])
     print(f"techs: {len(all_ids(COLUMNS))}  loc keys: {len(text)}")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
