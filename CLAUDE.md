@@ -21,3 +21,4 @@ The mod is generated, not hand-edited. Python in build/ reads vanilla DH Full fi
 - Art formats: build/ASSETS.md and DH_FACTS.md. All BMPs are 24-bit. Tech pictures 344x266, unit pictures 192x104, event pictures 400x116 via the banner mask, portraits 36x50, research team pictures 96x96.
 - Country tag UA0 is the Chimera. UA1 and UA2 are buffer states. Free France in DH Full is U01.
 - Event text is in plain English, with no semicolons in event text.
+- Never add a new event file: put new events in an existing one (res_breakout.txt for story arcs). Saves only load the event files they started with, so a new file never reaches games already in progress.

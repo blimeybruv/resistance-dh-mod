@@ -772,7 +772,14 @@ def g_name(p):
 
 def build(g, path_cmds, sov_provinces, adjacency):
     g.write("db/events/USSR.txt", patch_ussr(os.path.join(g.SRC, "USSR.txt")))
-    g.write("db/events/res_breakout.txt", events(g, path_cmds) + junta_event(g) + sorokin_checkpoint_event(g))
+    # The Fall of Europe goes in this file, not a file of its own: a save keeps the list of event files it started
+    # with, so a new file would never load into games begun before it existed (DH_FACTS.md)
+    import fall_of_europe
+    g.write("db/events/res_breakout.txt", events(g, path_cmds) + junta_event(g) + sorokin_checkpoint_event(g)
+            + fall_of_europe.events(g))
+    # games started on builds 126-132 list this file: keep it, empty, so its events aren't loaded twice
+    g.write("db/events/res_fall_of_europe.txt", ["# RESISTANCE MOD: the Fall of Europe moved to res_breakout.txt in build 133.",
+                                                 "# This file stays, empty, for games started on builds 126-132."])
     g.write("db/ministers/ministers_SOV_res.csv", junta_ministers_csv())
     g.write("db/events/res_cloven.txt", cloven_events(g, path_cmds))
     g.write("db/events/res_occupation.txt",

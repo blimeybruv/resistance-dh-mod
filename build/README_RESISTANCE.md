@@ -69,6 +69,13 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v133
+
+- **The Fall of Europe now reaches games already in progress.** Your British save showed why none of its events fired: a DH save keeps the list of event files the game started with, and that game began before v126, when `res_fall_of_europe.txt` didn't exist. The arc's events now live in `res_breakout.txt`, which every save already loads. The new China and India stages from v131 are in that file too.
+- **Limit for older saves:** the Spire Battery and London Tower guard divisions are dormant units placed at the game's start, so a save from before v126 doesn't have them. In those games the batteries won't appear, but the strikes, Dropships, Home Guard and everything else will work.
+- `res_fall_of_europe.txt` is still shipped, but empty. Games started on builds 126–132 list it, and if the old copy stayed in the folder its events would load twice.
+- **Rule for future builds:** new events go into existing event files, never new ones (recorded in DH_FACTS.md and CLAUDE.md).
+
 ## Changes in v132
 
 - **The build number is now in the game.** The scenario list shows *Resistance: The Fall of Europe (1933), build N*, and the mod folder has a `resistance_version.txt`. Before this the number was only on the zip, so there was no way to tell which build a game was started on.

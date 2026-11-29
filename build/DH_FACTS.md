@@ -57,6 +57,7 @@ the **Assumed** table is listed in the release notes as "check in game", and mov
 | `activate_division` can wake vanilla's UK Home Guard (type 12700, ids 10001-10018) in a chosen province | Dropships over Dover/Portsmouth/Norwich (v126) | Fire 9590022 as ENG, choose "Ring the bells" |
 | Negative `construct` works for `anti_air` and `naval_base`, not only `land_fort` | Spire strikes, Hunters over Scapa Flow (v126) | Fire 9590223 as ENG (London); check its forts and AA |
 | A dormant UA0 Hybrid division with a Spire Launcher brigade (artillery model 14) wakes correctly | Spire batteries (v126) | As UA0, take Dover; check the Spire Battery of Dover |
+| A save keeps the list of event files from the game's start: event files added by later builds never load into it, but changed contents of listed files do. Dormant units from `.inc` files also exist only if they were there at the start | your British save (started before v126): no `res_fall_of_europe.txt` in its list, none of its events fired | - |
 | `alliance which = X` makes the event country join X's alliance, leaving its own (confirmed in game, v126: the UED event moved Britain into the Axis) | UED invitations, Paris Is Silent | - |
 | `add_corps` can create a unit in a province an enemy controls | Burrowers | Watch the first wave surface at the far shore |
 | `enable_task` works as a tech effect outside the air doctrines | Sea Hunters | As UA0 with Sea Hunters, a Hunter Dropship should offer Naval Strike |

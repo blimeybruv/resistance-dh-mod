@@ -221,8 +221,7 @@ def scenario(src):
         'event      = "db\\events\\res_cordon.txt"\n'
         'event      = "db\\events\\res_refugees.txt"\n'
         'event      = "db\\events\\res_processing.txt"\n'
-        'event      = "db\\events\\res_burrowers.txt"\n'
-        'event      = "db\\events\\res_fall_of_europe.txt"\n\n'
+        'event      = "db\\events\\res_burrowers.txt"\n\n'
         'event 	   = "db\\events\\DayofDecision.txt"', 1)
     s = s.replace('include = "scenarios\\1933\\soviet union.inc"',
         'include = "scenarios\\resistance_1933\\soviet union.inc"\n'
@@ -625,7 +624,6 @@ def build(g):
     g.write("scenarios/resistance_1933/chimera.inc", chimera_inc(hive_research.ORDER))   # prerequisite order
     g.write("db/events/res_1933_outbreak.txt", events(g) + lock_events(g))
     g.write("db/events/res_harvest.txt", harvest_events(g))
-    g.write("db/events/res_fall_of_europe.txt", fall_of_europe.events(g))
     # the build number shows in the scenario list, so a save can be matched to the build it started on
     g.loc("RES_1933_SCENARIO", f"Resistance: The Fall of Europe (1933), build {os.environ.get('RES_VERSION', 'dev')}")
     ai.build(g)
