@@ -245,6 +245,10 @@ def events(g, path_cmds):
         cmds = [f"trigger = {{ exists = {t} NOT = {{ {war(t)} }} }} type = war which = {t}" for t in targets]
         cmds += [f"type = manpowerpool value = 150", f"type = setflag which = res_stage_{eid}"]
         if eid in STAGE_AI: cmds.append(ai.cmd(STAGE_AI[eid]))
+        if eid == 9500753:
+            # vanilla Crete hand-over says the 5th Panzer took Athens: from here on fall_of_europe's version runs
+            import fall_of_europe
+            cmds += [f"type = sleepevent which = {e}" for e in fall_of_europe.VANILLA_CRETE]
         E += g.event(eid, title, desc, [("The Hive hungers", cmds)], country=C,
                      trigger=[f"exists = {C}", any_of(*[ctl(P[p]) for p in provs])],
                      date=(1, "january", 1937), offset=7, deathdate=DEATH)

@@ -7,7 +7,7 @@ British surrender chain (UK.txt) only when Britain is at war with GER/SOV/JAP/IT
 they would stay quiet anyway; the events below still sleep them, in case Germany is alive and retakes Paris.
 
 Event ids (9590000+):
-  9590000-009  Act 1  Paris falls, the government sails for Algiers, the fleet, Dunkirk
+  9590000-009  Act 1  Paris falls, the government sails for Algiers, the fleet, Dunkirk, Crete
   9590010-019  Act 2  the Channel Front (Britain), Hunters over Scapa Flow and the Channel
   9590020-039  Act 3  Dropship landings (one per target, two waves) and the Home Guard
   9590040-049         the Hive turns on London (AI), the London Tower
@@ -56,6 +56,8 @@ CHANNEL_TARGETS = [(49, 200), (51, 200), (45, 150), (43, 140), (37, 120), (125, 
 VANILLA_VICHY = [2002004, 2001001, 2002005, 2003001, 2002006, 2003002, 2002007, 2006022, 2003003, 2002008,
                  2002031, 2001003, 2002009, 2001004, 2002011, 2002090, 2002091]
 VANILLA_UK_SURRENDER = [2001040, 2001041, 2001042, 2001095]
+VANILLA_CRETE = [2019003, 2001062]   # UK.txt: Greece hands Crete to Britain, text written for the 5th Panzer
+ATHENS, HERAKLION, SITIA = 377, 382, 380
 
 def ctl(p, tag=C): return f"control = {{ province = {p} data = {tag} }}"
 def any_of(*xs): return "OR = { " + " ".join(xs) + " }"
@@ -147,6 +149,20 @@ def act1(g):
         country="ENG", trigger=["exists = ENG", war("ENG"), any_of(ctl(52), ctl(116), ctl(50)),
                                 any_of(ctl(51, "ENG"), ctl(51, "FRA"), ctl(51, "BEL"))],
         date=(1, "january", 1937), offset=3, deathdate=DEATH, picture="res_little_ships")
+    # Greece hands Crete to Britain (vanilla 2019003/2001062, reworded so it fits whoever takes Athens)
+    E += g.event(ID0 + 7, "Crete Next?",
+        "Athens has fallen. Before the enemy can reach the islands, the Greek government places Crete under the "
+        "protection of its British allies, whose ships can still hold the Aegean.",
+        [("Hand Crete to the British", [f"type = secedeprovince which = ENG value = {HERAKLION}",
+                                        f"type = secedeprovince which = ENG value = {SITIA}",
+                                        f"type = removecore which = {SITIA}", f"type = removecore which = {HERAKLION}",
+                                        f"type = event which = {ID0 + 8} where = ENG when = 0"])],
+        country="GRE", trigger=["exists = GRE", f"NOT = {{ {ctl(ATHENS, 'GRE')} }}", f"NOT = {{ {ctl(ATHENS, 'ENG')} }}", ctl(HERAKLION, "GRE"), ctl(SITIA, "GRE"),
+                                "alliance = { country = GRE country = ENG }", "atwar = yes", "ai = yes"],
+        date=(1, "january", 1936), offset=10, deathdate=DEATH)
+    E += g.event(ID0 + 8, "Greece Transfers Crete to the British",
+        "With Athens lost, the Greek government has handed Crete to Britain for safekeeping. A garrison is on its way.",
+        [("We will hold it", ["type = relation which = GRE value = 20"])], country="ENG")
     return E
 
 # ------------------------------------------------------------------------------------------------ Act 2

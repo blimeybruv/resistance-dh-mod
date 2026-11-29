@@ -69,6 +69,10 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v129
+
+- **Crete no longer credits the 5th Panzer.** Vanilla DH Full has Greece hand Crete to Britain when Athens falls (2019003/2001062), with text saying a German panzer division entered Athens. It fires whoever takes the city, so it appeared when the Hive took Athens in a game where Germany was already destroyed. Once the Hive breaks into Europe (stage 9500753) the vanilla pair is slept and the mod's own version runs: *Crete Next?* (GRE, 9590007) and *Greece Transfers Crete to the British* (ENG, 9590008). Same trigger and effect, but the text says only that Athens has fallen, so it fits the Hive, Germany or anyone else.
+
 ## Changes in v128
 
 - **Refugee texts now match their triggers.** *The Last Ports* fires when the Hive takes Paris, Amsterdam or Brussels, whichever falls first, but said "Paris and the Low Countries are gone". It now says the Chimera have broken into Western Europe. Two eastern waves had the same problem: *The Harbin Trains* (Harbin, Vladivostok or Ulaanbaatar) said the Chimera were in Manchuria, and *The Treaty Ports* (Peking, Mukden or Port Arthur) said Peking and Mukden were lost.
