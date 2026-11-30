@@ -61,6 +61,7 @@ the **Assumed** table is listed in the release notes as "check in game", and mov
 | `alliance which = X` makes the event country join X's alliance, leaving its own (confirmed in game, v126: the UED event moved Britain into the Axis) | UED invitations, Paris Is Silent | - |
 | `add_corps` for a non-Hive country (USA) in an allied province (British-held York) creates the corps there | Operation Deliverance (v134) | Fire 9590612 as USA with Sheffield British-held |
 | `activate` opens a Chimeran captured-tech research for a human nation early (USA: 95210, 95220) | The Big Scrape, The Sentinels (v134) | Fire 9590600 as USA, check the research list |
+| `add_corps ... value = air where = P` + `add_division value = interceptor when = M` creates air wings (vanilla's Dutch expeditionary force does this). `construct which = air_base` first, in the same event, is assumed to give them a base | Dormant Craft at Norilsk (v139) | Fire 9509750 as UA0; check the wings at Norilsk |
 | `add_corps` can create a unit in a province an enemy controls | Burrowers | Watch the first wave surface at the far shore |
 | `enable_task` works as a tech effect outside the air doctrines | Sea Hunters | As UA0 with Sea Hunters, a Hunter Dropship should offer Naval Strike |
 | `garrison = { country = X province = P type = land size = N }` is true with at least N divisions (it can't see brigades) | DH dev diary 11; forum | Ural Line: move a division out of a line province and watch the decision grey out |

@@ -69,6 +69,12 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v139
+
+- **The Hive builds more aircraft.** The AI's military production now goes 15% to Chimeran Fighters (from 10%) and 10% to Dropships (from 5%), taken from militia (16% to 6%).
+- **Air bases near the front.** The AI may now build air bases at the main cities on its road west (Warsaw, Berlin, Prague, Vienna, Paris, Brussels, Amsterdam, Calais, Dunkirk and the rest of its Central and Western Europe targets), not only at the towers.
+- **Dormant craft.** *Dormant Craft at Norilsk* (9509750): once the Hive has Dropships and Fighters (95150, June 1938), it wakes a forgotten hangar under the Norilsk tower and gets two Fighter wings and two Dropship wings, with an air base built for them. *The Deep Hangars* (9509751): with Sea Hunters (95170, June 1941), at least a year later, it gets two more Fighter wings, a Dropship wing and a Hunter wing under the Moscow tower (or Novosibirsk if Moscow isn't held).
+
 ## Changes in v138
 
 - **The US presidents change for real.** *The Election of Noah Grace* now makes Noah Grace head of state (a Pig-Headed Isolationist, Social Conservative), and *President Grace Is Dead* swears in Harvey McCullen (Benevolent Gentleman). They're in a second US minister file, `ministers_USA_res.csv` (ids 1500371–1500372), the same way the Kremlin junta uses `ministers_SOV_res.csv`. Both use the placeholder portrait until pictures exist (`M1500371.bmp`, `M1500372.bmp`). DH Full's own US election events may still replace Grace in a later election.

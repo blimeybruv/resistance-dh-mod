@@ -827,13 +827,49 @@ def g_name(p):
     import story
     return story.ADJNAME[p]
 
+CRAFT_ID = 9509750
+def dormant_craft_events(g):
+    """The Hive finds aircraft left dormant in tower hangars: a few free wings, as the air force starts."""
+    import breakout_towers
+    def wings(prov, label, kinds):
+        cmds = [f"type = construct which = air_base where = {prov} value = 2"]
+        for n, (kind, model, title) in enumerate(kinds):
+            cmds += [f'type = add_corps which = "{label} {n + 1}" value = air where = {prov}',
+                     f'type = add_division which = "{title}" value = {kind} when = {model}']
+        return cmds
+    E = []
+    norilsk = breakout_towers.TOWER_PROVINCES[0]
+    E += g.event(CRAFT_ID, "Dormant Craft at Norilsk",
+        "Deep under the Norilsk tower, the Hive has woken a hangar it grew years ago and then forgot. Fighters and "
+        "Dropships hang from its walls in rows, their hulls sealed in a thin shell, waiting.",
+        [("Wake them", ["type = setflag which = res_dormant_craft"] + wings(norilsk, "Norilsk Hangar Brood",
+            [("interceptor", 17, "Norilsk Fighter Brood I"), ("interceptor", 17, "Norilsk Fighter Brood II"),
+             ("cas", 7, "Norilsk Dropship Brood I"), ("cas", 7, "Norilsk Dropship Brood II")]))],
+        country=C, trigger=[f"exists = {C}", "technology = 95150", f"control = {{ province = {norilsk} data = {C} }}"],
+        date=(1, "january", 1938), offset=10, deathdate=(29, "december", 1963))
+    moscow, novo = 572, breakout_towers.TOWER_PROVINCES[1]
+    deep = []
+    for n, prov in enumerate((moscow, novo)):
+        before = f"NOT = {{ control = {{ province = {moscow} data = {C} }} }}" if n else ""
+        for c in wings(prov, "Deep Hangar Brood",
+                       [("interceptor", 17, "Deep Hangar Fighters I"), ("interceptor", 17, "Deep Hangar Fighters II"),
+                        ("cas", 7, "Deep Hangar Dropships"), ("naval_bomber", 9, "Deep Hangar Hunters")]):
+            deep.append(f"trigger = {{ control = {{ province = {prov} data = {C} }} {before} }} {c}")
+    E += g.event(CRAFT_ID + 1, "The Deep Hangars",
+        "The towers have grown downward as well as up. In chambers far below them the Hive is finding whole flights of "
+        "craft that have been gestating for years, Hunters among them.",
+        [("Wake them", deep)],
+        country=C, trigger=[f"exists = {C}", "technology = 95170", f"event = {{ id = {CRAFT_ID} days = 365 }}"],
+        date=(1, "january", 1941), offset=15, deathdate=(29, "december", 1963))
+    return E
+
 def build(g, path_cmds, sov_provinces, adjacency):
     g.write("db/events/USSR.txt", patch_ussr(os.path.join(g.SRC, "USSR.txt")))
     # The Fall of Europe goes in this file, not a file of its own: a save keeps the list of event files it started
     # with, so a new file would never load into games begun before it existed (DH_FACTS.md)
     import fall_of_europe
     g.write("db/events/res_breakout.txt", events(g, path_cmds) + junta_event(g) + sorokin_checkpoint_event(g)
-            + fall_of_europe.events(g))
+            + fall_of_europe.events(g) + dormant_craft_events(g))
     # games started on builds 126-132 list this file: keep it, empty, so its events aren't loaded twice
     g.write("db/events/res_fall_of_europe.txt", ["# RESISTANCE MOD: the Fall of Europe moved to res_breakout.txt in build 133.",
                                                  "# This file stays, empty, for games started on builds 126-132."])

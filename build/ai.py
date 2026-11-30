@@ -49,16 +49,17 @@ def chimera_ai(src):
     s = sub(s, r"^\tforce_ic_until = 1935", "\tforce_ic_until = 1937")
     s = sub(s, r"^\tic_end_year = 1935", "\tic_end_year = 1964")
     # army: swarms of Hybrids and thralls, Stalkers/Leviathans as brigades
-    s = sub(s, r"^\tinfantry \t\t= 100", "\tinfantry \t\t= 46")   # land 82 + air 18 = 100 (DH checks the sum)
+    s = sub(s, r"^\tinfantry \t\t= 100", "\tinfantry \t\t= 46")   # land 69 + air 31 = 100 (DH checks the sum)
     s = sub(s, r"^\tcavalry \t\t= 0", "\tcavalry \t\t= 17")   # Leaper swarms
     s = sub(s, r"^\tnaval_bomber \t= 0", "\tnaval_bomber \t= 3")    # Hunter Dropships (from 1940)
-    s = sub(s, r"^\tmilitia \t\t= 0", "\tmilitia \t\t= 16")
+    s = sub(s, r"^\tmilitia \t\t= 0", "\tmilitia \t\t= 6")
     s = sub(s, r"^\tartillery \t\t\t= 35", "\tartillery \t\t\t= 30")
-    s = sub(s, r"^\tinterceptor \t= 0", "\tinterceptor \t= 10")       # Chimeran Fighters (from 1938)
-    s = sub(s, r"^\tcas \t\t\t= 0", "\tcas \t\t\t= 5")                 # Dropships
+    s = sub(s, r"^\tinterceptor \t= 0", "\tinterceptor \t= 15")       # Chimeran Fighters (from 1938)
+    s = sub(s, r"^\tcas \t\t\t= 0", "\tcas \t\t\t= 10")                # Dropships
     s = sub(s, r"^\tstrategic_bomber = 0", "\tstrategic_bomber = 3")    # Chimeran Battleships (from 1950)
     s = sub(s, r"^\tair_base = no", "\tair_base = yes")
-    s = sub(s, r"^\tair_base_provs = \{ \}", "\tair_base_provs = { " + " ".join(map(str, TOWER_PROVINCES)) + " }")
+    # air bases at the towers and along the road west, so the air force follows the front
+    s = sub(s, r"^\tair_base_provs = \{ \}", "\tair_base_provs = { " + " ".join(map(str, TOWER_PROVINCES + [p for p, _ in EUROPE + WEST])) + " }")
     s = sub(s, r"^\tsuper_heavy_armor \t= 0", "\tsuper_heavy_armor \t= 20")   # Stalkers, Goliaths
     s = sub(s, r"^\tmedium_armor \t\t\t= 0", "\tmedium_armor \t\t\t= 15")         # Widowmakers
     s = sub(s, r"^\theavy_armor \t\t= 0", "\theavy_armor \t\t= 15")                # Titans
