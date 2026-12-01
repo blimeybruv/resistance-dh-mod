@@ -69,6 +69,14 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v141
+
+- **The Hive guards its towers less fanatically.** The AI's tower priority drops from 150 to 60. A beaten Hive parked 200 divisions in one tower city while the rest of its front fell.
+- **The Free Territory of Madagascar** (9535900–9535902, 9535905). Two years after the Madagascar settlement is founded, whoever owns it may grant self-government. Madagascar becomes independent with three levels of coastal fort and a land fort at Tamatave.
+- **The Fortress Plan** (Soviet decision, 9509792): forts build 30% faster and cheaper (`building_prod_mod` on land and coastal forts) for two years, for 150 money and 2 dissent. *The Fortress Plan Ends* reverses it (9509793). France gets this from two ministers. The USSR gets a plan, for players who want to wall themselves in.
+- **The Geneva Accords** (9590800–9590811). If Geneva chooses *A world at peace*, every surviving major power is asked to sign. Signing makes peace with each other major power it's still at war with and leaves Britain's alliance, so the UED disbands with its war won. This should stop the war carrying on after the Hive, as when America fought Japan and joined the UED in 1945.
+- **Fixed:** the Geneva Conference's peace commands lacked `value = 1`, which vanilla always uses with `peace`.
+
 ## Changes in v140
 
 From a French victory: the Hive was annexed in February 1945, and nothing marked the end.

@@ -830,6 +830,8 @@ def g_name(p):
 NWO_ID = 9509760        # +0..11 the news, +15/16 Geneva, +18..28 the towers' secrets, +30 Lebensraum (95098xx is taken)
 NWO_POWERS = ["ENG", "FRA", "USA", "GER", "ITA", "JAP", "CHI", "CAN", "SOV", "TUR", "POL", "SWE"]
 NWO_GONE = ["flag = res_outbreak", "NOT = { exists = UA0 }"]
+ACCORDS_ID = 9590800    # + index of NWO_POWERS
+FORT_PLAN = 9509792     # the Soviet decision, +1 when it runs out
 
 def new_world_order_events(g):
     """After the Hive: the news everywhere, the peace conference, the race for the towers' secrets, and Germany's
@@ -848,12 +850,13 @@ def new_world_order_events(g):
     # the peace conference: hosted by Britain, or by France if Britain is gone
     rivals = ["GER", "ITA", "JAP", "SOV", "ENG", "FRA", "USA", "CHI"]
     for k, host in enumerate(("ENG", "FRA")):
-        peace = [f"trigger = {{ exists = {t} war = {{ country = {host} country = {t} }} }} type = peace which = {t}"
+        peace = [f"trigger = {{ exists = {t} war = {{ country = {host} country = {t} }} }} type = peace which = {t} value = 1"
                  for t in rivals if t != host]
         E += g.event(NWO_ID + 15 + k, "The Geneva Conference",
             "Delegates from every surviving government have gathered in Geneva to decide what comes after the Hive: who "
             "governs the wastelands, who keeps the alien machines, and whether the wars between men will start again.",
-            [("A world at peace", 70, peace + ["type = dissent value = -5", "type = relation which = USA value = 20"]),
+            [("A world at peace", 70, peace + ["type = dissent value = -5", "type = relation which = USA value = 20",
+                                               "type = setflag which = res_geneva_peace"]),
              ("There is unfinished business", 30, ["type = belligerence value = 5"])],
             country=host, trigger=[f"exists = {host}", "flag = res_hive_gone"] + ([] if k == 0 else ["NOT = { exists = ENG }"]),
             date=(1, "january", 1937), offset=30, deathdate=DEATH, picture="res_peace", text_id=f"RES_NWO_GENEVA_{host}")
@@ -868,6 +871,19 @@ def new_world_order_events(g):
              ("Demolish it. Nothing from the Hive must survive", 30, ["type = dissent value = -3"])],
             country=t, trigger=[f"exists = {t}", "flag = res_hive_gone", tower_ctl(t)],
             date=(1, "january", 1937), offset=20, deathdate=DEATH, picture="res_tower_falls", text_id=f"RES_NWO_TOWER_{t}")
+    # the Geneva Accords: everyone makes peace, and the UED, its war won, disbands
+    for n, t in enumerate(NWO_POWERS):
+        peace = [f"trigger = {{ exists = {r} war = {{ country = {t} country = {r} }} }} type = peace which = {r} value = 1"
+                 for r in NWO_POWERS if r != t]
+        leave = [] if t == "ENG" else [f"trigger = {{ alliance = {{ country = ENG country = {t} }} }} type = leave_alliance when = 1"]
+        E += g.event(ACCORDS_ID + n, "The Geneva Accords",
+            "The conference has drafted the Geneva Accords: an end to every war between the surviving nations, and the "
+            "dissolution of the United European Defence, whose work is done. Each government must decide whether to sign.",
+            [("Sign the Accords", 80, peace + leave + ["type = dissent value = -3"]),
+             ("Refuse", 20, ["type = belligerence value = 3"])],
+            country=t, trigger=[f"exists = {t}", "flag = res_geneva_peace"], date=(1, "january", 1937), offset=10,
+            deathdate=DEATH, picture="res_peace", text_id=f"RES_NWO_ACCORDS_{t}")
+
     # Germany's Lebensraum, in ashes
     E += g.event(NWO_ID + 30, "Lebensraum in Ashes",
         "The Reich has the living space in the East its leaders always wanted. There is almost nothing living in it. The "
@@ -879,6 +895,26 @@ def new_world_order_events(g):
         country="GER", trigger=["exists = GER", "flag = res_hive_gone",
                                 "OR = { control = { province = 572 data = GER } exists = U43 exists = U41 }"],
         date=(1, "january", 1937), offset=30, deathdate=DEATH, text_id="RES_NWO_LEBENSRAUM")
+    return E
+
+def fortress_plan_events(g):
+    """A Soviet decision to wall the country in: forts build faster and cheaper for two years (France gets this from two
+    ministers; the USSR gets a plan)."""
+    E = []
+    E += g.event(FORT_PLAN, "Decision: The Fortress Plan",
+        "Gosplan proposes to turn the whole country over to building fortifications for two years: concrete, steel and "
+        "labour battalions taken from every other project, to put walls between the Hive and the motherland.",
+        [("Adopt the Fortress Plan", ["type = building_prod_mod which = land_fort value = 30",
+                                      "type = building_prod_mod which = coastal_fort value = 30",
+                                      "type = money value = -150", "type = dissent value = 2",
+                                      f"type = event which = {FORT_PLAN + 1} where = SOV when = 730"])],
+        country="SOV", decision=["flag = res_outbreak"], decision_trigger=["exists = SOV", "flag = res_outbreak"],
+        trigger=["exists = SOV", "flag = res_outbreak"], date=(1, "january", 1934), offset=14, deathdate=DEATH)
+    E += g.event(FORT_PLAN + 1, "The Fortress Plan Ends",
+        "The two years of the Fortress Plan are over. The labour battalions go back to the factories and the farms.",
+        [("Back to the Five-Year Plan", ["type = building_prod_mod which = land_fort value = -30",
+                                         "type = building_prod_mod which = coastal_fort value = -30"])],
+        country="SOV")
     return E
 
 CRAFT_ID = 9509750
@@ -923,7 +959,8 @@ def build(g, path_cmds, sov_provinces, adjacency):
     # with, so a new file would never load into games begun before it existed (DH_FACTS.md)
     import fall_of_europe
     g.write("db/events/res_breakout.txt", events(g, path_cmds) + junta_event(g) + sorokin_checkpoint_event(g)
-            + fall_of_europe.events(g) + dormant_craft_events(g) + new_world_order_events(g))
+            + fall_of_europe.events(g) + dormant_craft_events(g) + new_world_order_events(g)
+            + fortress_plan_events(g))
     # games started on builds 126-132 list this file: keep it, empty, so its events aren't loaded twice
     g.write("db/events/res_fall_of_europe.txt", ["# RESISTANCE MOD: the Fall of Europe moved to res_breakout.txt in build 133.",
                                                  "# This file stays, empty, for games started on builds 126-132."])

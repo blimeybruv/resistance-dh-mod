@@ -69,8 +69,8 @@ def chimera_ai(src):
     s = sub(s, r"^\t\t# Regular Infantry\n", "\t\t# Chimeran Strains and Engineering\n"
             "\t\t95010 95020 95030 95040 95050 95060 95110 95120 95130 95140\n\t\t# Regular Infantry\n")
     s = sub(s, r"^\tcapital\t\t\t= 40", "\tcapital\t\t\t= 10")
-    # guard the towers: losing one collapses a whole region
-    s = sub(s, r"^\tprovince_priorities = \{\t\}", "\tprovince_priorities = {\n" + targets([(p, 150) for p in TOWER_PROVINCES]) + "\n\t}")
+    # guard the towers, but not above everything: at 150 a beaten Hive parked 200 divisions in one tower city
+    s = sub(s, r"^\tprovince_priorities = \{\t\}", "\tprovince_priorities = {\n" + targets([(p, 60) for p in TOWER_PROVINCES]) + "\n\t}")
     s = sub(s, r"^\twar_target\t\t= 50", "\twar_target\t\t= 0")
     # front: relentless, attacks at poor odds, never withdraws, accepts losses
     for key, val in (("recklessness", "3"), ("reserve_prop", "0.05"), ("panic_ratio_vs_ai", "2.5"),

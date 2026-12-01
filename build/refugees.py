@@ -215,6 +215,26 @@ def events(g):
                                 "NOT = { flag = res_madagascar }"],
             date=(1, "january", 1934), offset=30, deathdate=DEATH, text_id="RES_MADAGASCAR", picture=SEA)
 
+    # two years on, the settlement can become a self-governing Free Territory with its own coastal defences
+    for j, o in enumerate(MAD_OWNERS):
+        E += g.event(9535900 + j, "The Free Territory of Madagascar",
+            "The Madagascar settlement has grown into a country of its own: refugees from a dozen nations, with their own "
+            "councils, newspapers and militia. Its leaders ask for self-government, and guns for the harbour at Tamatave.",
+            [("Grant self-government", 70, [f"type = construct which = coastal_fort where = {TAMATAVE} value = 3",
+                                            f"type = construct which = land_fort where = {TAMATAVE} value = 1",
+                                            "type = independence which = MAD value = 1",
+                                            "type = relation which = MAD value = 100",
+                                            "type = event which = 9535905 where = MAD when = 1"]),
+             ("It stays a colony", 30, ["type = dissent value = 1"])],
+            country=o, trigger=[f"owned = {{ province = {TANANARIVE} data = {o} }}", "flag = res_madagascar",
+                                f"event = {{ id = {9535000 + j} days = 730 }}", "NOT = { exists = MAD }"],
+            date=(1, "january", 1934), offset=30, deathdate=DEATH, text_id="RES_MAD_FREE", picture=SEA)
+    E += g.event(9535905, "A Free Territory",
+        "Madagascar governs itself. Its people came from every corner of a Europe that no longer exists, and they mean "
+        "this island to be the place where it starts again.",
+        [("Man the harbour guns", ["type = manpowerpool value = 20", "type = dissent value = -5"])],
+        country="MAD", picture=SEA)
+
     for off, title, cond, recv, text in CLOSINGS:
         k = 0
         for t in recv.split():

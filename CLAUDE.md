@@ -16,7 +16,7 @@ The mod is generated, not hand-edited. Python in build/ reads vanilla DH Full fi
 - src/assets/: the mod's own art, copied as-is. src/tech_raw/: tech picture originals, rendered by tech_pictures.py.
 
 ## Rules
-- Event ids: the mod uses 9500000-9599999. Check free ranges before adding (fall_of_europe uses 9590000+).
+- Event ids: the mod uses 9500000-9599999. Check free ranges before adding (fall_of_europe uses 9590000+; the validator catches clashes).
 - Read build/DH_FACTS.md before relying on any engine behaviour. Record new assumptions there with a way to test them in game.
 - Art formats: build/ASSETS.md and DH_FACTS.md. All BMPs are 24-bit. Tech pictures 344x266, unit pictures 192x104, event pictures 400x116 via the banner mask, portraits 36x50, research team pictures 96x96.
 - Country tag UA0 is the Chimera. UA1 and UA2 are buffer states. Free France in DH Full is U01.
