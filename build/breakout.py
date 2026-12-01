@@ -827,6 +827,60 @@ def g_name(p):
     import story
     return story.ADJNAME[p]
 
+NWO_ID = 9509760        # +0..11 the news, +15/16 Geneva, +18..28 the towers' secrets, +30 Lebensraum (95098xx is taken)
+NWO_POWERS = ["ENG", "FRA", "USA", "GER", "ITA", "JAP", "CHI", "CAN", "SOV", "TUR", "POL", "SWE"]
+NWO_GONE = ["flag = res_outbreak", "NOT = { exists = UA0 }"]
+
+def new_world_order_events(g):
+    """After the Hive: the news everywhere, the peace conference, the race for the towers' secrets, and Germany's
+    Lebensraum in ashes. DH Full's own end-of-war events assume the historical war, so the mod needs its own."""
+    import breakout_towers
+    E = []
+    for n, t in enumerate(NWO_POWERS):
+        E += g.event(NWO_ID + n, "The Last Tower Falls",
+            "The last Chimeran stronghold has fallen. For the first time in years there is no Hive anywhere on Earth. "
+            "Behind the armies lie whole countries burnt down to the bedrock, alien towers standing dead in the ruins, "
+            "and millions of people who will never be found.",
+            [("Bury the dead and rebuild", ["type = dissent value = -5", "type = manpowerpool value = 50",
+                                            "type = setflag which = res_hive_gone"])],
+            country=t, trigger=[f"exists = {t}"] + NWO_GONE, date=(1, "january", 1937), offset=5,
+            deathdate=DEATH, picture="res_peace", text_id=f"RES_NWO_NEWS_{t}")
+    # the peace conference: hosted by Britain, or by France if Britain is gone
+    rivals = ["GER", "ITA", "JAP", "SOV", "ENG", "FRA", "USA", "CHI"]
+    for k, host in enumerate(("ENG", "FRA")):
+        peace = [f"trigger = {{ exists = {t} war = {{ country = {host} country = {t} }} }} type = peace which = {t}"
+                 for t in rivals if t != host]
+        E += g.event(NWO_ID + 15 + k, "The Geneva Conference",
+            "Delegates from every surviving government have gathered in Geneva to decide what comes after the Hive: who "
+            "governs the wastelands, who keeps the alien machines, and whether the wars between men will start again.",
+            [("A world at peace", 70, peace + ["type = dissent value = -5", "type = relation which = USA value = 20"]),
+             ("There is unfinished business", 30, ["type = belligerence value = 5"])],
+            country=host, trigger=[f"exists = {host}", "flag = res_hive_gone"] + ([] if k == 0 else ["NOT = { exists = ENG }"]),
+            date=(1, "january", 1937), offset=30, deathdate=DEATH, picture="res_peace", text_id=f"RES_NWO_GENEVA_{host}")
+    # the race for the towers' secrets: whoever holds a dead tower can study it
+    tower_ctl = lambda t: "OR = { " + " ".join(f"control = {{ province = {p} data = {t} }}" for p in breakout_towers.TOWER_PROVINCES) + " }"
+    for n, t in enumerate([x for x in NWO_POWERS if x != "SOV"]):
+        E += g.event(NWO_ID + 18 + n, "The Towers' Secrets",
+            "Our engineers have gone inside a dead Chimeran tower. The machinery there still hums. What it could teach us "
+            "is beyond anything in our laboratories.",
+            [("Study everything", 70, HIVE_ONLY_LOCK + [f"type = activate which = {x}" for x in (95010, 95110, 95120, 95140, 95150)]
+                + ["type = gain_tech which = 95010", "type = gain_tech which = 95110", "type = dissent value = 2"]),
+             ("Demolish it. Nothing from the Hive must survive", 30, ["type = dissent value = -3"])],
+            country=t, trigger=[f"exists = {t}", "flag = res_hive_gone", tower_ctl(t)],
+            date=(1, "january", 1937), offset=20, deathdate=DEATH, picture="res_tower_falls", text_id=f"RES_NWO_TOWER_{t}")
+    # Germany's Lebensraum, in ashes
+    E += g.event(NWO_ID + 30, "Lebensraum in Ashes",
+        "The Reich has the living space in the East its leaders always wanted. There is almost nothing living in it. The "
+        "cities are craters around dead towers, the fields are grey, and the settlers who were promised farms are being "
+        "issued gas masks and flamethrowers.",
+        [("Resettle the East regardless", 50, ["type = manpowerpool value = -60", "type = dissent value = 4",
+                                               "type = domestic which = defense_lobby value = 1"]),
+         ("Wall it off as Reclamation Zones", 50, ["type = dissent value = -2", "type = money value = -150"])],
+        country="GER", trigger=["exists = GER", "flag = res_hive_gone",
+                                "OR = { control = { province = 572 data = GER } exists = U43 exists = U41 }"],
+        date=(1, "january", 1937), offset=30, deathdate=DEATH, text_id="RES_NWO_LEBENSRAUM")
+    return E
+
 CRAFT_ID = 9509750
 def dormant_craft_events(g):
     """The Hive finds aircraft left dormant in tower hangars: a few free wings, as the air force starts."""
@@ -869,7 +923,7 @@ def build(g, path_cmds, sov_provinces, adjacency):
     # with, so a new file would never load into games begun before it existed (DH_FACTS.md)
     import fall_of_europe
     g.write("db/events/res_breakout.txt", events(g, path_cmds) + junta_event(g) + sorokin_checkpoint_event(g)
-            + fall_of_europe.events(g) + dormant_craft_events(g))
+            + fall_of_europe.events(g) + dormant_craft_events(g) + new_world_order_events(g))
     # games started on builds 126-132 list this file: keep it, empty, so its events aren't loaded twice
     g.write("db/events/res_fall_of_europe.txt", ["# RESISTANCE MOD: the Fall of Europe moved to res_breakout.txt in build 133.",
                                                  "# This file stays, empty, for games started on builds 126-132."])

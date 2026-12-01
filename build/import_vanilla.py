@@ -26,6 +26,7 @@ FILES = {
     "mods.csv": "config/mods.csv",
     "tech_names.csv": "config/tech_names.csv",
     "unit_names.csv": "config/unit_names.csv",
+    "world_names.csv": "config/world_names.csv",
     "unitnames.csv": "db/unitnames.csv",
     "armynames.csv": "db/armynames.csv",
     "airnames.csv": "db/airnames.csv",

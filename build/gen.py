@@ -324,6 +324,18 @@ EVOLUTION = [(9500011, 95020, (1, "march", 1936)), (9500012, 95110, (1, "june", 
              (9500026, 95170, (1, "june", 1941)), (9500027, 95180, (1, "march", 1944))]
 EVOLUTION_NAMES = {}
 
+# DH Full's German puppets in Russia and the Siberian republics, renamed for the devastated zones they would be
+# after the Hive (the tags are only ever created after it has been through)
+WASTELAND_NAMES = {
+    "U40": "Baltic Reclamation Zone",
+    "U41": "Ukrainian Reclamation Zone",
+    "U42": "Caucasus Reclamation Zone",
+    "U43": "Moscow Reclamation Zone",
+    "U48": "Turkestan Reclamation Zone",
+    "SIB": "Siberian Exclusion Zone",
+    "TRA": "Trans-Ural Exclusion Zone",
+}
+
 text = {}  # localisation key -> English
 
 def loc(key, value):
@@ -591,6 +603,13 @@ def write_text():
     un = os.path.join(SRC, "unit_names.csv")
     if os.path.exists(un):   # generic model names: without them other countries see STRING_WANTED
         write("config/unit_names.csv", people.insert_rows(un, units.generic_names()))
+    wn = os.path.join(SRC, "world_names.csv")
+    if os.path.exists(wn):   # country names live here: the puppets carved out of post-Hive Russia are wastelands
+        rows = open(wn, encoding="latin-1").read().split("\n")
+        rows = [r.rstrip("\r") for r in rows]
+        ren = {k: f"{k};" + ";".join([v] * 8) + ";;;X" for k, v in WASTELAND_NAMES.items()}
+        rows = [ren.get(r.split(";", 1)[0], r) for r in rows]
+        write("config/world_names.csv", rows[:-1] if rows and rows[-1] == "" else rows)
     for kind in people.HIVE_NAMES:
         write(f"db/{kind}.csv", people.names_csv(os.path.join(SRC, f"{kind}.csv"), kind, CHIMERA))
     write("db/ministers/ministers_UA0.csv", people.ministers_csv())

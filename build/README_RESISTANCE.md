@@ -69,6 +69,17 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v140
+
+From a French victory: the Hive was annexed in February 1945, and nothing marked the end.
+
+- **A New World Order for the end of the Hive.** These fire once the Hive no longer exists, whoever destroyed it. Before this the only ending was the Soviet *The Hive Is Destroyed*, which can't fire once the USSR is gone.
+  - ***The Last Tower Falls*** (9509760–9509771): the news for every surviving major power and a few regional ones. Dissent falls and manpower returns.
+  - ***The Geneva Conference*** (9509775, or 9509776 for France if Britain is gone): *A world at peace* makes peace with every major power still at war with the host, or *There is unfinished business*.
+  - ***The Towers' Secrets*** (9509778–9509788): every power holding a dead tower can study it, opening Chimeran Engineering research as the Soviet ending does, or demolish it.
+  - ***Lebensraum in Ashes*** (9509790): Germany, holding Moscow or the Reichskommissariats, finds its living space a wasteland. Resettle it regardless, or wall it off.
+- **The post-Hive puppet states are renamed for what they would be.** DH Full's Reichskommissariats Ostland, Ukraine, Kaukasus, Moskowien and Turkestan become the *Baltic*, *Ukrainian*, *Caucasus*, *Moscow* and *Turkestan Reclamation Zones*. The Siberian and Transural republics become the *Siberian* and *Trans-Ural Exclusion Zones*. This uses a patched `config/world_names.csv` (now imported from DH Full by `import_vanilla.py`), so it applies to every scenario in the mod folder.
+
 ## Changes in v139
 
 - **The Hive builds more aircraft.** The AI's military production now goes 15% to Chimeran Fighters (from 10%) and 10% to Dropships (from 5%), taken from militia (16% to 6%).
