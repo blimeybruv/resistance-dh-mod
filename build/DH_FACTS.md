@@ -65,6 +65,8 @@ the **Assumed** table is listed in the release notes as "check in game", and mov
 | `building_prod_mod which = land_fort value = 30` makes forts faster and cheaper to build (vanilla uses +20), and the same with -30 undoes it | The Fortress Plan (v141) | Take the decision as SOV; check a land fort's cost and time before and after |
 | `independence which = MAD` releases Madagascar on its core provinces, though MAD doesn't exist in the 1933 scenario (vanilla releases the Reichskommissariats the same way) | The Free Territory of Madagascar (v141) | Fire 9535900 as FRA with the settlement founded |
 | `leave_alliance` takes the event's country out of its alliance (vanilla: `type = leave_alliance when = 1`) | The Geneva Accords (v141) | Fire 9590801 as FRA while in Britain's alliance |
+| `attrition_mod`: positive reduces attrition (vanilla logistics techs give +5), so negative increases it | The Hive Withers (v142) | Fire 9590820 as UA0; compare attrition before and after |
+| A country that joins Britain's alliance can leave it again with no event: Germany, which joined the UED, was later alone in the Axis while still at war with the Hive (Italian save, build 141) | Berlin and the UED (v142) | - |
 | `add_corps` can create a unit in a province an enemy controls | Burrowers | Watch the first wave surface at the far shore |
 | `enable_task` works as a tech effect outside the air doctrines | Sea Hunters | As UA0 with Sea Hunters, a Hunter Dropship should offer Naval Strike |
 | `garrison = { country = X province = P type = land size = N }` is true with at least N divisions (it can't see brigades) | DH dev diary 11; forum | Ural Line: move a division out of a line province and watch the decision grey out |

@@ -69,6 +69,13 @@ IDs 1500001–1505000 are reserved for the Chimera. Your ID spreadsheet shows no
 
 The constants at the top of `story.py` (`HIVE_ARMIES`, `SWARMS_PER_ARMY`, `THRALLS_PER_ARMY`, `HIVE_HEART_IC`) set the starting Hive. The manpower numbers live in the event tables in `story.py` and `breakout.py`. The 1933 Soviet army is huge, so the Hive starts with 42 divisions and 20 IC. Whether the AI uses them aggressively depends on its AI file. Since v7 the Chimera use their own `ai/chimera.ai`.
 
+## Changes in v142
+
+From an Italian game: the beaten Hive held an enclave around Moscow with 100 divisions behind forts. Germany had left the UED but was still fighting the Hive alone, so the UED could reach Moscow with only one HQ's worth of troops.
+
+- **The Hive withers once it's cut off from Siberia** (9590820–9590827). When the Hive holds none of the Siberian towers (Norilsk, Novosibirsk, Irkutsk, Tomsk, Sverdlovsk, Khabarovsk), *The Hive Withers* fires, then again every 45 days, eight times in all. Each time it suffers more attrition (`attrition_mod -10`), loses 5 maximum organisation on infantry, Leapers and militia, loses 100 manpower, and every tower it still holds loses a level of land fort. After a year a besieged tower city is much easier to crack, without nukes or a bomber fleet.
+- ***Berlin and the UED*** (9590840). If Germany is outside the UED while still at war with the Hive, at least 90 days after its first invitation, it's asked to rejoin. Why Germany left isn't clear from the save. Belgium's departure came from DH Full's own *Belgium leaves the Allies*, but no event in the save took Germany out. It may be DH treating Germany as the Axis leader.
+
 ## Changes in v141
 
 - **The Hive guards its towers less fanatically.** The AI's tower priority drops from 150 to 60. A beaten Hive parked 200 divisions in one tower city while the rest of its front fell.

@@ -16,6 +16,7 @@ Event ids (9590000+):
   9590300+i           the barrage goes on (30 days later, if the town still stands)
   9590500-509  Act 4  London falls, the Crown to Ottawa
   9590600-624  Act 6  the United States: SRPA, Grace, the Sentinels, Operation Morning Star, the Hive in America
+  9590820-840  Act 7  the Hive withers once cut off from Siberia, Germany asked back into the UED
   9590700-759  Act 5  repeated invasion waves (Hive), their British and Irish notices
 """
 C = "UA0"
@@ -551,10 +552,50 @@ def act6(g):
         date=(1, "january", 1937), offset=5, deathdate=DEATH)
     return E
 
+# ------------------------------------------------------------------------------------------------ Act 7
+# A Hive cut off from Siberia withers. Without this a beaten Hive can sit in a fortified tower city with a hundred
+# divisions for years (Moscow in 1944, besieged by a UED that could only attack with one HQ's worth of troops).
+WITHER_ID, WITHER_STAGES, WITHER_EVERY = ID0 + 820, 8, 45
+SIBERIAN_TOWERS = [1155, 1142, 1162, 1148, 1151, 1190]   # Norilsk, Novosibirsk, Irkutsk, Tomsk, Sverdlovsk, Khabarovsk
+REJOIN_ID = ID0 + 840
+
+def act7(g):
+    import breakout_towers
+    E = []
+    cut_off = [f"exists = {C}"] + [f"NOT = {{ {ctl(p)} }}" for p in SIBERIAN_TOWERS]
+    for k in range(WITHER_STAGES):
+        cmds = ["type = attrition_mod value = -10", "type = manpowerpool value = -100"]   # vanilla logistics techs give +5: positive helps
+        cmds += [f"type = max_organization which = {u} value = -5" for u in ("infantry", "cavalry", "militia")]
+        cmds += [f"trigger = {{ {ctl(p)} }} type = construct which = land_fort where = {p} value = -1"
+                 for p in breakout_towers.TOWER_PROVINCES]
+        if k + 1 < WITHER_STAGES:
+            cmds.append(f"trigger = {{ exists = {C} }} type = event which = {WITHER_ID + k + 1} where = {C} when = {WITHER_EVERY}")
+        E += g.event(WITHER_ID + k, "The Hive Withers" if k == 0 else f"The Hive Withers ({k + 1})",
+            "The Siberian towers are lost, and with them the Hive's roots. The broods that are left are starving. Their "
+            "carapaces are cracking, the towers' walls are going soft, and fewer new Hybrids come out of the conversion "
+            "centres every week." if k == 0 else
+            "The withering goes on. Whole broods lie down in the streets and do not get up, and the tower walls are "
+            "crumbling.",
+            [("Endure", cmds)], country=C,
+            trigger=cut_off if k == 0 else None, date=(1, "january", 1937) if k == 0 else None,
+            offset=10 if k == 0 else None, deathdate=DEATH if k == 0 else None, text_id=f"RES_WITHER_{k}")
+    # Germany out of the UED while still fighting the Hive: ask it back
+    E += g.event(REJOIN_ID, "Berlin and the UED",
+        "Germany is fighting the Hive on its own, outside the United European Defence. London asks Berlin to rejoin, so "
+        "that the armies closing in on the Hive can fight under one command.",
+        [("Rejoin the UED", 80, [f"trigger = {{ {war('GER')} NOT = {{ war = {{ country = ENG country = GER }} }} }} type = alliance which = ENG",
+                                 "type = relation which = ENG value = 20"]),
+         ("Germany fights alone", 20, ["type = relation which = ENG value = -10"])],
+        country="GER", trigger=["exists = GER", "exists = ENG", "flag = res_ued", war("GER"),
+                                "NOT = { alliance = { country = ENG country = GER } }",
+                                "NOT = { war = { country = ENG country = GER } }", "event = { id = 9509711 days = 90 }"],
+        date=(1, "january", 1937), offset=30, deathdate=DEATH, picture="res_ued")
+    return E
+
 def events(g):
     E = ["#########################################################################",
          "#  RESISTANCE MOD - The Fall of Europe: France, the Channel and Britain (9590000+)",
          "#########################################################################", ""]
-    E += act1(g) + act2(g) + act3(g) + act4(g) + act5(g) + act6(g)
+    E += act1(g) + act2(g) + act3(g) + act4(g) + act5(g) + act6(g) + act7(g)
     assert max(ID0 + 300 + len(UK), ID0 + 510) < 9600000
     return E
